@@ -126,11 +126,12 @@ given is not an existing file or a directory, respectively.
 == Entries
 
 Shell#entries works just like Dir.entries except that each path is returned
-as a Pathname object.
+as a Pathname object. As with Dir.entries, the order is the file system's
+own, so we sort them here.
 
   shell = Ratch::Shell.new
 
-  shell.entries.assert == ['.', '..', 'foo.txt', 'zoo'].map{|f| Pathname.new(f)}
+  shell.entries.sort.assert == ['.', '..', 'foo.txt', 'zoo'].map{|f| Pathname.new(f)}
 
 The #file_entries method limits the list to files only.
 
@@ -138,13 +139,13 @@ The #file_entries method limits the list to files only.
 
 Whereas #directory_entries (or #dir_entries) limits the list to directories.
 
-  shell.directory_entries.assert == ['.', '..', 'zoo'].map{|f| Pathname.new(f)}
+  shell.directory_entries.sort.assert == ['.', '..', 'zoo'].map{|f| Pathname.new(f)}
 
 Of course, having to deal with the '.' and '..' is annoying most of the time
 so Shell provides more convenient methods. Like #entries, #pathnames 
 provides a list of entries less the dot paths.
 
-  shell.pathnames.assert == ['foo.txt', 'zoo'].map{|f| Pathname.new(f)}
+  shell.pathnames.sort.assert == ['foo.txt', 'zoo'].map{|f| Pathname.new(f)}
 
 The #directories (also #folders) method limits this list to directories only.
 
