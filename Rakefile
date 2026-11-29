@@ -18,4 +18,9 @@ task 'test' do
   sh 'rubytest -Ilib -r spectrum/testcase -r ./test/helper test/case_*.rb'
 end
 
-task 'default' => 'test'
+desc 'run the QED demonstrations'
+task 'demo' do
+  sh 'qed -Ilib demo'
+end
+
+task 'default' => ['test', 'demo']
