@@ -1,5 +1,12 @@
 = RELEASE HISTORY
 
+== Unreleased
+
+* Bring back the QED demonstrations of Shell, Script and Batch, which
+  were dropped in 2.0.0. They are in <tt>demo/</tt>, brought up to date,
+  and run in CI. The Shell one gains sections on standing at another
+  directory, noop mode and system calls.
+
 == 2.1.0 | 2026-11-25
 
 This release takes in what was worth keeping from ProUtils, a later

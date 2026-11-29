@@ -153,6 +153,15 @@ the directory it is in.
   $ ludo script/test --verbose        # runs project/script/test
 
 
+== Demonstrations
+
+The +demo+ directory has walkthroughs of Shell, Script and Batch. They
+are QED[https://github.com/rubyworks/qed] documents, so each example in
+them is run and checked:
+
+  $ bundle exec rake demo
+
+
 == Installation
 
   $ gem install ratch
