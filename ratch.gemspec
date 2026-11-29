@@ -44,6 +44,6 @@ Gem::Specification.new do |s|
   s.add_development_dependency 'rubytest', '>= 0.11.1'
   s.add_development_dependency 'spectrum', '>= 0.2'
   s.add_development_dependency 'assay', '>= 0.5.1'
-  s.add_development_dependency 'qed', '>= 3.0'
+  s.add_development_dependency 'qed', '>= 3.0.2'
   s.add_development_dependency 'ae', '>= 1.9'
 end
