@@ -1,17 +1,11 @@
-require 'tmpdir'
 require 'ae'
 require 'fileutils'
 require 'pathname'
 
-# Each demonstration starts in an empty directory. QED runs them in a
-# temporary directory of its own (tmp/qed), which is checked before
-# anything is removed.
+# Each demonstration starts in an empty directory: QED's temporary
+# one (tmp/qed), where the demonstrations are run.
 Before :demo do
-  here = Dir.pwd
-  unless here.split('/').include?('qed') || here.start_with?(Dir.tmpdir)
-    abort "Not in QED's temporary directory: #{here}"
-  end
-  Dir.children(here).each{ |entry| FileUtils.rm_rf(File.join(here, entry)) }
+  clear_working_directory!
 end
 
 When "consisting of the following entries" do |text|
